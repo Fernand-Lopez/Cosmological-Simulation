@@ -34,7 +34,7 @@ void galaxySetPositionMassVelocity(t_object object[], t_polar polar, t_centerOfG
 
         object[i].mass = WEIGHT_MIN + (double)rand() / ((double)RAND_MAX / (WEIGHT_MAX - WEIGHT_MIN)); //Randomize objects mass
 
-        double const rx = object[i].xPosition - center.xPosition;
+        double const rx = object[i].xPosition - center.xPosition; //vecteur relatif
         double const ry = object[i].yPosition - center.yPosition;
 
         double const distance = sqrt(pow(rx, 2) + pow(ry, 2));
