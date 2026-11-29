@@ -9,14 +9,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
-#define WEIGHT_MIN 1e10
-#define WEIGHT_MAX 1e30
-#define Δ 0.15
-#define RADIUS_MIN 20
-#define RADIUS_MAX 350
-
-
-
 
 void galaxySetPositionMassVelocity(t_object object[], t_polar polar, t_centerOfGalaxy const center, int const N, int const K) {
 
@@ -38,6 +30,9 @@ void galaxySetPositionMassVelocity(t_object object[], t_polar polar, t_centerOfG
         double const ry = object[i].yPosition - center.yPosition;
 
         double const distance = sqrt(pow(rx, 2) + pow(ry, 2));
+
+        //normalFunction();
+
         object[i].xVelocity = -ry / distance * sqrt(GM / distance); //start velocity
         object[i].yVelocity = rx / distance * sqrt(GM / distance);
     }

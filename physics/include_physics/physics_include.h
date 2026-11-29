@@ -9,6 +9,12 @@
 #define M 1.9884e30 //stellar mass
 #define ϵ 0.0001
 #define π 3.141592653589793
+#define WEIGHT_MIN 1e10
+#define WEIGHT_MAX 1e30
+#define Δ 0.15
+#define RADIUS_MIN 20
+#define RADIUS_MAX 350
+
 
 typedef struct {
     double xPosition;
@@ -43,5 +49,7 @@ double logarithmicSpirale(t_polar polar, double a, double b, int K, int k);
 void setAcceleration(t_object objects[], int N);
 void interactionWithCenterOfGalaxy(t_object objects[], t_centerOfGalaxy center, int N);
 void galaxyStarsInteractions(t_object objects[], int N);
+double Φ(double z);
+double normalFunction(double μ, double σ, double x);
 
 #endif //NBODY_OBJECT_H

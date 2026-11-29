@@ -36,6 +36,8 @@ add_executable(NBody main.c
         physics/src_physics/logarithmic_spirale.c
         physics/src_physics/set_acceleration.c
         physics/src_physics/interaction_with_center_of_galaxy.c
-        physics/src_physics/galaxy_stars_interactions.c)
+        physics/src_physics/galaxy_stars_interactions.c
+        physics/src_physics/phi.c
+        physics/src_physics/normal_function.c)
 
 target_link_libraries(NBody PRIVATE raylib)
