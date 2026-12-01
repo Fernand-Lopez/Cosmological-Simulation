@@ -6,3 +6,4 @@
 double normalFunction(double const μ, double const  σ, double const x) {
     return Φ((x-μ)/σ);
 }
+ //ajouter methode box muller

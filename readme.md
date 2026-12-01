@@ -1,54 +1,54 @@
 # Cosmological & Galactic Simulation (2D N-Body)
 
-Simulation 2D à N-corps développée en **C** avec **Raylib**, proposant un menu interactif pour lancer une simulation N-corps générique ou une simulation de galaxie spirale avec placement initial en bras logarithmiques et dispersion de vitesses.
+2D N-body simulation developed in **C** with **Raylib**, featuring an interactive menu to launch a generic N-body simulation or a spiral galaxy simulation with initial placement along logarithmic arms and velocity dispersion.
 
-> *Note : ce fichier constitue une base de documentation évolutive. Les paramètres physiques, les unités et l'architecture des modules sont amenés à évoluer au fil des itérations.*
-
----
-
-## Fonctionnalités actuelles
-
-* **Menu principal interactif (Raylib)** : sélection entre le mode *N-Body*, le mode *Galaxy* ou la fermeture de l'application.
-* **Initialisation galactique en spirale logarithmique** :
-        * Répartition des étoiles sur $K$ bras spiraux avec rayon minimal/maximal et jitter angulaire.
-        * Attribution aléatoire des masses d'étoiles dans une plage définie.
-        * Calcul de la vitesse orbitale initiale avec prise en compte de la dynamique galactique et ajout d'une dispersion de vitesses (loi normale centrée réduite $Z \sim \mathcal{N}(0, 1)$ pondérée par un écart-type $\sigma$).
-* **Moteur physique N-corps** :
-        * Calcul des interactions gravitationnelles avec terme d'adoucissement (*softening* $\epsilon$) pour éviter les singularités lors des passages rapprochés.
-        * Mise à jour des vitesses et positions par intégration temporelle (schéma semi-implicite d'Euler en cours d'évolution / d'affinage).
+> *Note: this file is an evolving documentation baseline. Physical parameters, units, and module architecture are expected to change across iterations.*
 
 ---
 
-## Modèle physique et hypothèses
+## Current Features
 
-* **Gravitation adoucie ($\epsilon$)** : permet de limiter les accélérations divergentes lors des rencontres proches entre étoiles ou près du centre.
-* **Vitesses initiales et dispersion** : combinaison d'une composante orbitale de référence et de variations aléatoires gaussiennes (écarts radiaux et tangentiels contrôlés par $\sigma$) afin de limiter un entassement trop rigide des bras spiraux.
-* **Points d'attention en cours d'équilibrage** :
-        * Cohérence entre la masse attractive utilisée pour la vitesse initiale et la force nette ressentie (centre + contribution des étoiles / profil étendu).
-        * Alignement des ordres de grandeur ($G$, masses, distances en pixels, pas de temps `dt`) et stabilité à long terme des orbites.
-
----
-
-## Architecture du projet
-
-*L'organisation ci-dessous reflète le compartimentage du projet (à adapter selon les noms exacts de tes dossiers/fichiers) :*
-
-* `menu` / rendu : gestion de la fenêtre Raylib, boutons interactifs et affichage.
-* `initialisation` (`galaxySetPositionMassVelocity`, spirale logarithmique, tirages aléatoires / loi normale) : placement des étoiles, masses et vitesses initiales.
-* `physique` (`galaxyGravitationalInteraction`, `galaxyUpdatePosition`, constantes et pas de temps) : forces gravitationnelles et intégration temporelle.
-* `headers` (`render_include.h`, `physics_include.h`, structures `t_object`, `t_centerOfGalaxy`, `t_polar`, `t_button`) : définitions de types et interfaces entre modules.
+- **Interactive Main Menu (Raylib)**: choose between *N-Body* mode, *Galaxy* mode, or exiting the application.
+- **Logarithmic Spiral Galaxy Initialization**:
+        - Distribution of stars across $K$ spiral arms with minimum/maximum radius and angular jitter.
+        - Random assignment of star masses within a defined range.
+        - Computation of initial orbital velocity accounting for galactic dynamics and adding velocity dispersion (standard normal distribution $Z \sim \mathcal{N}(0, 1)$ weighted by a standard deviation $\sigma$).
+- **N-Body Physics Engine**:
+        - Computation of gravitational interactions with a softening term ($\epsilon$) to avoid singularities during close encounters.
+        - Velocity and position updates via time integration (semi-implicit Euler scheme under active development / refinement).
 
 ---
 
-## Prérequis et compilation
+## Physical Model and Assumptions
 
-### Prérequis
-* Compilateur C compatible C99/C11 (ex. `gcc` ou `clang`)
-* Bibliothèque **Raylib** installée et liée (`-lraylib`)
-* Bibliothèque mathématique standard (`-lm` sous Linux/macOS si nécessaire)
+- **Softened Gravity ($\epsilon$)**: limits diverging accelerations during close encounters between stars or near the center.
+- **Initial Velocities and Dispersion**: combines a baseline orbital component with Gaussian random variations (radial and tangential offsets controlled by $\sigma$) to prevent overly rigid clumping along the spiral arms.
+- **Tuning & Balance Points in Progress**:
+        - Consistency between the attractive mass used for initial velocity and the net force experienced (center + star contributions / extended profile).
+        - Alignment of scales ($G$, masses, distances in pixels, time step `dt`) and long-term orbital stability.
 
-### Compilation (exemple)
-Adapte les chemins selon ta structure de dossiers :
+---
+
+## Project Architecture
+
+*The layout below reflects the project's modular breakdown (adapt to match your exact folder/file names):*
+
+- `menu` / rendering: Raylib window management, interactive buttons, and display.
+- `initialization` (`galaxySetPositionMassVelocity`, logarithmic spiral, random sampling / normal distribution): star placement, masses, and initial velocities.
+- `physics` (`galaxyGravitationalInteraction`, `galaxyUpdatePosition`, constants and time step): gravitational forces and time integration.
+- `headers` (`render_include.h`, `physics_include.h`, `t_object`, `t_centerOfGalaxy`, `t_polar`, `t_button` structs): type definitions and inter-module interfaces.
+
+---
+
+## Prerequisites and Build
+
+### Prerequisites
+- C99/C11-compatible C compiler (e.g., `gcc` or `clang`)
+- **Raylib** library installed and linked (`-lraylib`)
+- Standard math library (`-lm` on Linux/macOS if needed)
+
+### Build (Example)
+Adapt the paths to your folder structure:
 
 ```bash
 gcc -Wall -Wextra -std=c11 src/*.c -Iinclude -lraylib -lm -o simulation
