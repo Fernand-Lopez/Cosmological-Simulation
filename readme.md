@@ -40,6 +40,13 @@
 
 ---
 
+## Mathematics and physics annex
+
+**Logarithmic spiral function** : $$\theta(r) = \frac{1}{m}\ln(\frac{r}{a})$$
+
+![img.png](img.png)
+
+---
 ## Prerequisites and Build
 
 ### Prerequisites
